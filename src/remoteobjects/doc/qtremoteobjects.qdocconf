@@ -17,7 +17,7 @@ qhp.QtRemoteObjects.subprojects = manual examples classes types
 
 qhp.QtRemoteObjects.subprojects.classes.title = C++ Classes
 qhp.QtRemoteObjects.subprojects.classes.indexTitle = Qt Remote Objects C++ Classes
-qhp.QtRemoteObjects.subprojects.classes.selectors = class headerfile
+qhp.QtRemoteObjects.subprojects.classes.selectors = class headerfile namespace
 qhp.QtRemoteObjects.subprojects.classes.sortPages = true
 
 qhp.QtRemoteObjects.subprojects.types.title = QML Types
