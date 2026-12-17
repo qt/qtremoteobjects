@@ -10,6 +10,11 @@
 
     \list
     \li \l {Getting Started with Qt Remote Objects}{Getting Started}
+        \list
+        \li \l {Example 1: Direct Connection using a Static Source}
+        \li \l {Example 2: Direct Connection with a Dynamic Replica}
+        \li \l {Example 3: Connections to Remote Nodes using a Registry}
+        \endlist
     \li \l {Qt Remote Objects Nodes}{Nodes}
     \li \l {Qt Remote Objects Source}{Source}
     \li \l {Qt Remote Objects Replica}{Replica}
@@ -17,6 +22,9 @@
     \li \l {Qt Remote Objects - External QIODevices}{External QIODevices}
     \li \l {APIs for Implementing Custom Transport Backends}{Implementing Custom Transport Backends}
     \li \l {Qt Remote Objects Compiler}{Compiler}
+        \list
+        \generatelist cmake-macros-qtremoteobjects
+        \endlist
     \li \l {Remote Object Interaction}
     \li \l {Troubleshooting Qt Remote Objects}{Troubleshooting}
     \li \l {Qt Remote Objects Protocol Versioning}{Protocol Versioning}
