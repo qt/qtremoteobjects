@@ -24,8 +24,8 @@ set_target_properties(sslcppclient PROPERTIES
 )
 
 target_link_libraries(sslcppclient PRIVATE
-    Qt::Core
-    Qt::RemoteObjects
+    Qt6::Core
+    Qt6::RemoteObjects
 )
 
 # Resources:
@@ -37,7 +37,7 @@ set(cert_resource_files
     "../sslserver/cert/rootCA.srl"
 )
 
-qt6_add_resources(sslcppclient "cert"
+qt_add_resources(sslcppclient "cert"
     PREFIX
         "/sslcert"
     BASE
@@ -46,6 +46,6 @@ qt6_add_resources(sslcppclient "cert"
         ${cert_resource_files}
 )
 
-qt6_add_repc_replicas(sslcppclient
+qt_add_repc_replicas(sslcppclient
     ../../timemodel.rep
 )
