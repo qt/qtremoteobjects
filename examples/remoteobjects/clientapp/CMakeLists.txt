@@ -5,7 +5,6 @@ cmake_minimum_required(VERSION 3.16)
 project(clientapp LANGUAGES CXX)
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
-set(CMAKE_AUTOMOC ON)
 
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
@@ -42,10 +41,10 @@ qt_add_qml_module(clientapp
 )
 
 target_link_libraries(clientapp PRIVATE
-    Qt::Core
-    Qt::Gui
-    Qt::Quick
-    Qt::RemoteObjects
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Quick
+    Qt6::RemoteObjects
 )
 
 qt_add_repc_replicas(clientapp

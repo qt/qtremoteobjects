@@ -25,8 +25,8 @@ set_target_properties(sslserver PROPERTIES
 )
 
 target_link_libraries(sslserver PRIVATE
-    Qt::Core
-    Qt::RemoteObjects
+    Qt6::Core
+    Qt6::RemoteObjects
 )
 
 # Resources:
@@ -38,7 +38,7 @@ set(cert_resource_files
     "cert/server.key"
 )
 
-qt6_add_resources(sslserver "cert"
+qt_add_resources(sslserver "cert"
     PREFIX
         "/sslcert"
     BASE
@@ -47,6 +47,6 @@ qt6_add_resources(sslserver "cert"
         ${cert_resource_files}
 )
 
-qt6_add_repc_sources(sslserver
+qt_add_repc_sources(sslserver
     ../../timemodel.rep
 )
