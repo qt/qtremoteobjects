@@ -4,8 +4,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(wsserver LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -13,6 +11,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/remoteobjects/websockets/wsserver")
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui RemoteObjects WebSockets Widgets)
+
+qt_standard_project_setup()
 
 qt_add_executable(wsserver
     websocketiodevice.cpp websocketiodevice.h
@@ -24,12 +24,12 @@ set_target_properties(wsserver PROPERTIES
     MACOSX_BUNDLE FALSE
 )
 
-target_link_libraries(wsserver PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::RemoteObjects
-    Qt::WebSockets
-    Qt::Widgets
+target_link_libraries(wsserver PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::RemoteObjects
+    Qt6::WebSockets
+    Qt6::Widgets
 )
 
 # Resources:
@@ -43,7 +43,7 @@ set(sslcert_resource_files
     "sslcert/server.key"
 )
 
-qt6_add_resources(wsserver "sslcert"
+qt_add_resources(wsserver "sslcert"
     PREFIX
         "/"
     FILES

@@ -9,7 +9,6 @@ if (ANDROID)
 endif()
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
-set(CMAKE_AUTOMOC ON)
 
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
@@ -18,6 +17,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/remoteobjects/simpleswitch/directconnectserver")
 
 find_package(Qt6 REQUIRED COMPONENTS Core RemoteObjects)
+
+qt_standard_project_setup()
 
 qt_add_executable(directconnectserver
     main.cpp
@@ -29,12 +30,12 @@ set_target_properties(directconnectserver PROPERTIES
     MACOSX_BUNDLE FALSE
 )
 
-target_link_libraries(directconnectserver PUBLIC
-    Qt::Core
-    Qt::RemoteObjects
+target_link_libraries(directconnectserver PRIVATE
+    Qt6::Core
+    Qt6::RemoteObjects
 )
 
-qt6_add_repc_sources(directconnectserver
+qt_add_repc_sources(directconnectserver
     simpleswitch.rep
 )
 

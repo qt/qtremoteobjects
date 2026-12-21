@@ -4,8 +4,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(modelviewclient LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -13,6 +11,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/remoteobjects/modelviewclient")
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui RemoteObjects Widgets)
+
+qt_standard_project_setup()
 
 qt_add_executable(modelviewclient
     main.cpp
@@ -23,11 +23,11 @@ set_target_properties(modelviewclient PROPERTIES
     MACOSX_BUNDLE FALSE
 )
 
-target_link_libraries(modelviewclient PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::RemoteObjects
-    Qt::Widgets
+target_link_libraries(modelviewclient PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::RemoteObjects
+    Qt6::Widgets
 )
 
 install(TARGETS modelviewclient
